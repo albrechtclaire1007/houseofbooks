@@ -1,0 +1,234 @@
+{
+  "title": "We Chase Shadows",
+  "rounds": [
+    {
+      "name": "Highbrow Lowbrow",
+      "kind": "highlow",
+      "rules": "Two clues, one answer. Buzz in on the difficult clue for two points. If nobody gets it, the easier clue is worth one point.",
+      "example": {
+        "q": "Which chemical element has the symbol Au?",
+        "low": "What precious yellow metal is used in many wedding rings?",
+        "a": "Gold",
+        "note": "Both clues lead to GOLD. No points for practice."
+      },
+      "questions": [
+        {
+          "q": "Which Mediterranean region was governed by the Medici dynasty for centuries?",
+          "low": "In which Italian region does Vern Blackwood have his villa?",
+          "a": "Tuscany"
+        },
+        {
+          "q": "Which organisation, founded in Vienna in 1923, facilitates international police cooperation?",
+          "low": "Which international police organisation does Ernesto work for?",
+          "a": "Interpol"
+        },
+        {
+          "q": "Which Spanish city hosted the 1992 Summer Olympic Games?",
+          "low": "Where do Steve and Rosie meet Ernesto?",
+          "a": "Barcelona"
+        },
+        {
+          "q": "What are organic micronutrients that the body needs in small quantities?",
+          "low": "What kind of fake supplements made Vern rich?",
+          "a": "Vitamins",
+          "note": "Accept vitamin supplements."
+        },
+        {
+          "q": "Which English county contains the Jurassic Coast resorts of Swanage and Lyme Regis?",
+          "low": "In which county is Rosie's castle?",
+          "a": "Dorset"
+        }
+      ]
+    },
+    {
+      "name": "Rhyme Time",
+      "kind": "rhyme",
+      "rules": "Buzz in with two answers that rhyme. Give both answers to win one point.",
+      "example": {
+        "q": "A domestic animal that purrs",
+        "q2": "Something worn on your head",
+        "a": "Cat / Hat",
+        "note": "The two answers rhyme."
+      },
+      "questions": [
+        {
+          "q": "The retired police officer at We Solve Murders (first name)",
+          "q2": "The part of a shirt that covers your arm",
+          "a": "Steve / Sleeve"
+        },
+        {
+          "q": "Vern Blackwood's first name",
+          "q2": "A green plant with fronds",
+          "a": "Vern / Fern"
+        },
+        {
+          "q": "One of Vern's bodyguards, with a three-letter first name",
+          "q2": "The drink we're having with our scones",
+          "a": "Lee / Tea"
+        },
+        {
+          "q": "Connor's surname",
+          "q2": "Things we read at book club",
+          "a": "Brooks / Books"
+        },
+        {
+          "q": "Amy's husband (first name)",
+          "q2": "A polite form of address for a woman",
+          "a": "Adam / Madam"
+        },
+        {
+          "q": "The novelist in the detective trio (first name)",
+          "q2": "Warm, snug and comfortable",
+          "a": "Rosie / Cosy"
+        }
+      ]
+    },
+    {
+      "name": "The Rich List",
+      "kind": "rich",
+      "rules": "Write ONE correct answer in your notebook. Read them out together. A correct answer scores one point only if no other player wrote the same thing.",
+      "example": {
+        "q": "Name a planet in our solar system.",
+        "a": "Mercury · Venus · Earth · Mars · Jupiter · Saturn · Uranus · Neptune",
+        "note": "If two people write Mars, neither scores. Someone who alone writes Neptune earns one point."
+      },
+      "questions": [
+        {
+          "q": "Name one of the three founders of We Solve Murders.",
+          "a": "Steve Wheeler · Amy Wheeler · Rosie D’Antonio",
+          "note": "First names are sufficient. Three possible answers only."
+        },
+        {
+          "q": "Name a bodyguard employed by Vern Blackwood.",
+          "a": "Esteban · Lee · Korbin",
+          "note": "Accept Korben, an alternate spelling in online summaries."
+        },
+        {
+          "q": "Name a European city outside the UK visited by the investigators in the novel.",
+          "a": "Barcelona · Málaga",
+          "note": "Accept other locations if someone can establish an actual visit by the investigators, not merely an airport photograph."
+        },
+        {
+          "q": "Name a person in Steve Wheeler's family (other than Steve).",
+          "a": "Amy · Adam · Debbie",
+          "note": "Accept a different family member if supported by the book."
+        },
+        {
+          "q": "Name a novel in Richard Osman's Thursday Murder Club series published before 2026.",
+          "a": "The Thursday Murder Club · The Man Who Died Twice · The Bullet That Missed · The Last Devil to Die · The Impossible Fortune",
+          "note": "Title must be recognisable; no exact punctuation needed."
+        }
+      ]
+    },
+    {
+      "name": "Between the Lines",
+      "kind": "discussion",
+      "rules": "Time for tea. No buzzers or points. Everyone can share an opinion, challenge one another, or pick up a thread from the previous rounds.",
+      "example": {
+        "q": "Would you rather read a brilliant mystery with dull characters, or a simple mystery with brilliant characters?",
+        "a": "There is no correct answer.",
+        "note": "Invite everyone to explain why; then connect it to Osman’s writing."
+      },
+      "questions": [
+        {
+          "q": "Richard Osman is better at writing characters than murder mysteries. Agree or disagree?",
+          "a": "Discussion, not a scored question.",
+          "note": "Would you still read about Steve, Amy and Rosie if there were no murders?"
+        },
+        {
+          "q": "Does Steve's ongoing bond with Debbie help him move forward, or keep him in the past?",
+          "a": "Discussion, not a scored question.",
+          "note": "Can moving on coexist with maintaining a connection to someone who has died?"
+        },
+        {
+          "q": "What did the revelation about Jakob Eriksson do to your understanding of the earlier clues?",
+          "a": "Discussion, not a scored question.",
+          "note": "Talk about false identities, authority and the fairness of the twist."
+        },
+        {
+          "q": "Did the people involved in the case get the endings they deserved?",
+          "a": "Discussion, not a scored question.",
+          "note": "Consider Georgie and Ernesto; is justice the same thing as a satisfying ending?"
+        },
+        {
+          "q": "What other shadows are the characters chasing, beyond the criminal they are investigating?",
+          "a": "Discussion, not a scored question.",
+          "note": "Possible themes: grief, identity, money, family and the past."
+        },
+        {
+          "q": "Would you recommend this book to someone who has never read Richard Osman?",
+          "a": "Discussion, not a scored question.",
+          "note": "Compare the two series, discuss the international setting, and revisit everyone's original rating."
+        }
+      ]
+    },
+    {
+      "name": "Answer Smash",
+      "kind": "smash",
+      "rules": "Combine the two answers using their shared letters or sounds. Buzz in with the entire smashed answer. Correct: +2. Incorrect: −1. Double points is our book-club twist.",
+      "example": {
+        "q": "Name the fruit in the picture.",
+        "q2": "A baked dessert made with apples and pastry.",
+        "a": "Pineapple pie",
+        "parts": [
+          "Pineapple",
+          "Apple pie"
+        ],
+        "visual": "pineapple",
+        "note": "Pineapple + Apple pie = Pineapple pie. The shared word APPLE is used once."
+      },
+      "questions": [
+        {
+          "q": "The wealthy supplement businessman who hires the agency",
+          "q2": "A bird that taps its beak against tree trunks",
+          "a": "Vern Blackwoodpecker",
+          "parts": [
+            "Vern Blackwood",
+            "Woodpecker"
+          ],
+          "visual": "woodpecker"
+        },
+        {
+          "q": "The author of We Chase Shadows",
+          "q2": "English city with football clubs called United and City",
+          "a": "Richard OsManchester",
+          "parts": [
+            "Richard Osman",
+            "Manchester"
+          ],
+          "visual": "football"
+        },
+        {
+          "q": "The Californian city where Tommy Griffin lives",
+          "q2": "The surname of the singer nicknamed The Boss",
+          "a": "Palm Springsteen",
+          "parts": [
+            "Palm Springs",
+            "Springsteen"
+          ],
+          "visual": "guitar"
+        },
+        {
+          "q": "The crime novelist in the detective agency (full name)",
+          "q2": "Spanish actor who voices Puss in Boots (full name)",
+          "a": "Rosie D’Antonio Banderas",
+          "parts": [
+            "Rosie D’Antonio",
+            "Antonio Banderas"
+          ],
+          "visual": "boots"
+        },
+        {
+          "q": "The English criminal from the 2001 cold case (full name)",
+          "q2": "American clothing brand whose second word is Brothers",
+          "a": "Connor Brooks Brothers",
+          "parts": [
+            "Connor Brooks",
+            "Brooks Brothers"
+          ],
+          "visual": "suit"
+        }
+      ]
+    }
+  ]
+}

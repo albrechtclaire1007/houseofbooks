@@ -1,0 +1,41 @@
+<svg viewBox="0 0 260 260" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <linearGradient id="hairGrad" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#8e4322"/>
+    <stop offset="0.45" stop-color="#b66335"/>
+    <stop offset="1" stop-color="#6f3118"/>
+  </linearGradient>
+  <linearGradient id="skinGrad" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#f3cfbf"/>
+    <stop offset="1" stop-color="#e9b29e"/>
+  </linearGradient>
+  <linearGradient id="glassesGrad" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#7c5138"/>
+    <stop offset="1" stop-color="#2c2726"/>
+  </linearGradient>
+</defs>
+<path d="M36 112 C32 63 63 27 109 20 C151 14 202 29 220 76 C229 99 227 130 214 151 L199 148 C197 124 186 91 163 72 C142 55 113 53 89 61 C62 71 48 94 45 122 Z" fill="url(#hairGrad)" stroke="#572510" stroke-width="4"/>
+<path d="M84 55 C104 40 138 39 161 51 C169 55 176 60 182 66 C177 80 174 88 173 103 C163 92 149 85 131 85 C111 85 94 92 82 104 C81 88 79 74 84 55 Z" fill="#b96b3e" opacity=".45"/>
+<path d="M71 105 C73 79 93 61 129 60 C166 58 188 76 191 105 L196 151 C199 183 180 210 147 217 C138 219 126 219 117 217 C84 210 61 182 64 149 Z" fill="url(#skinGrad)" stroke="#c48e7a" stroke-width="2.5"/>
+<path d="M93 80 C104 64 121 57 138 56 C154 55 171 60 183 74 C179 80 176 88 174 96 C165 86 150 80 133 80 C116 80 101 85 90 95 C89 90 90 84 93 80 Z" fill="url(#hairGrad)"/>
+<path d="M81 88 C96 66 108 57 120 56 C113 67 108 79 106 95 C99 95 90 92 81 88 Z" fill="url(#hairGrad)"/>
+<path d="M117 56 C123 70 121 84 120 101 C127 92 133 81 136 67 C139 82 140 94 140 101 C149 90 156 77 160 61 C167 69 172 78 174 95 C182 95 190 93 196 90 C193 70 180 54 165 46 C151 38 131 34 113 36 C94 38 79 47 69 63 C61 77 58 93 60 107 C66 100 74 94 81 91 C89 81 97 73 105 68 C106 79 107 90 108 101 C111 86 114 71 117 56 Z" fill="url(#hairGrad)"/>
+<path d="M90 123 C97 116 106 112 116 112 C126 112 135 116 140 122" fill="none" stroke="#8c5b4a" stroke-width="3" stroke-linecap="round"/>
+<path d="M153 123 C160 116 169 112 179 112 C189 112 198 116 203 122" fill="none" stroke="#8c5b4a" stroke-width="3" stroke-linecap="round"/>
+<g fill="none" stroke="url(#glassesGrad)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="106" cy="132" r="33"/>
+  <circle cx="180" cy="132" r="33"/>
+  <path d="M139 132 H147"/>
+  <path d="M73 130 C65 130 58 133 55 138" stroke-width="5"/>
+  <path d="M212 130 C220 130 227 133 230 138" stroke-width="5"/>
+</g>
+<g fill="#ccefff" opacity=".38">
+  <ellipse cx="96" cy="123" rx="12" ry="7" transform="rotate(-22 96 123)"/>
+  <ellipse cx="171" cy="123" rx="12" ry="7" transform="rotate(-22 171 123)"/>
+</g>
+<path d="M120 150 C125 154 131 154 136 150" fill="none" stroke="#9b6f64" stroke-width="3" stroke-linecap="round"/>
+<path d="M112 168 C120 174 129 176 137 176 C145 176 154 173 160 168" fill="none" stroke="#8b5b52" stroke-width="4" stroke-linecap="round"/>
+<path d="M86 171 C78 206 87 227 107 238" fill="none" stroke="url(#hairGrad)" stroke-width="18" stroke-linecap="round"/>
+<path d="M184 171 C192 206 183 227 163 238" fill="none" stroke="url(#hairGrad)" stroke-width="18" stroke-linecap="round"/>
+<path d="M101 235 C112 242 127 246 143 245 C157 244 171 241 182 235" fill="none" stroke="#2450a6" stroke-width="20" stroke-linecap="round" opacity=".92"/>
+</svg>
