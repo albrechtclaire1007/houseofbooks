@@ -13,30 +13,35 @@
       },
       "questions": [
         {
-          "q": "Which Mediterranean region was governed by the Medici dynasty for centuries?",
-          "low": "In which Italian region does Vern Blackwood have his villa?",
-          "a": "Tuscany"
+          "q": "Who receives money from Vern's former wife and is finally able to move to a retirement village?",
+          "low": "What is the name of the retired gardener who posed as Jakob Eriksson?",
+          "a": "Eric Jacobs"
         },
         {
-          "q": "Which organisation, founded in Vienna in 1923, facilitates international police cooperation?",
-          "low": "Which international police organisation does Ernesto work for?",
-          "a": "Interpol"
+          "q": "Who is the man with bleached blond hair whose presence was removed from an airport photograph?",
+          "low": "What is the name of the hitman who attacked Tony?",
+          "a": "Mark Drury"
         },
         {
-          "q": "Which Spanish city hosted the 1992 Summer Olympic Games?",
-          "low": "Where do Steve and Rosie meet Ernesto?",
-          "a": "Barcelona"
+          "q": "Which woman secretly tells Ernesto the truth about Vern's invented rival and ultimately takes over the business?",
+          "low": "What is the first name of Vern's former wife?",
+          "a": "Georgie"
         },
         {
-          "q": "What are organic micronutrients that the body needs in small quantities?",
-          "low": "What kind of fake supplements made Vern rich?",
-          "a": "Vitamins",
-          "note": "Accept vitamin supplements."
+          "q": "Which character hopes to take over Vern's criminal operation and attempts to silence the man who knows the truth?",
+          "low": "Who is Rosie's contact at Interpol?",
+          "a": "Ernesto"
         },
         {
-          "q": "Which English county contains the Jurassic Coast resorts of Swanage and Lyme Regis?",
-          "low": "In which county is Rosie's castle?",
-          "a": "Dorset"
+          "q": "What animal appears in the timestamped photograph that establishes Felicity's alibi?",
+          "low": "What New Forest animal was in the selfie that Tony showed Steve?",
+          "a": "Horse",
+          "note": "Accept pony."
+        },
+        {
+          "q": "What name did Vern invent to draw attention away from his own criminal activities?",
+          "low": "What is the name of the supposedly Swedish criminal the agency is hired to investigate?",
+          "a": "Jakob Eriksson"
         }
       ]
     },
@@ -52,32 +57,33 @@
       },
       "questions": [
         {
-          "q": "The retired police officer at We Solve Murders (first name)",
-          "q2": "The part of a shirt that covers your arm",
-          "a": "Steve / Sleeve"
+          "q": "The surname of the woman who recognised the gardener in the surveillance photograph",
+          "q2": "A metal container used for burning coals",
+          "a": "Glazier / Brazier",
+          "note": "Accept pronunciations that rhyme: GLAY-zhuh / BRAY-zhuh."
         },
         {
-          "q": "Vern Blackwood's first name",
+          "q": "The first name of the hitman whose photograph Ernesto altered",
+          "q2": "A large predatory fish with a dorsal fin",
+          "a": "Mark / Shark"
+        },
+        {
+          "q": "The first name of the man who made his fortune selling counterfeit supplements",
           "q2": "A green plant with fronds",
           "a": "Vern / Fern"
         },
         {
-          "q": "One of Vern's bodyguards, with a three-letter first name",
-          "q2": "The drink we're having with our scones",
+          "q": "The surname of the mechanic who gives Rosie advice about shortcuts",
+          "q2": "Someone who works aboard a ship",
+          "a": "Taylor / Sailor"
+        },
+        {
+          "q": "The first name of the bodyguard who wrote the threatening note",
+          "q2": "The drink traditionally served with scones",
           "a": "Lee / Tea"
         },
         {
-          "q": "Connor's surname",
-          "q2": "Things we read at book club",
-          "a": "Brooks / Books"
-        },
-        {
-          "q": "Amy's husband (first name)",
-          "q2": "A polite form of address for a woman",
-          "a": "Adam / Madam"
-        },
-        {
-          "q": "The novelist in the detective trio (first name)",
+          "q": "The first name of the novelist dropped by her publisher shortly before she is shot",
           "q2": "Warm, snug and comfortable",
           "a": "Rosie / Cosy"
         }
@@ -94,29 +100,29 @@
       },
       "questions": [
         {
-          "q": "Name one of the three founders of We Solve Murders.",
-          "a": "Steve Wheeler · Amy Wheeler · Rosie D’Antonio",
-          "note": "First names are sufficient. Three possible answers only."
+          "q": "Name one of the people working at We Solve Murders or one of Steve's three regular lunch companions at the Brass Monkey.",
+          "a": "Steve Wheeler · Amy Wheeler · Rosie D’Antonio · Felicity Woollaston · Tony Taylor · Jyoti Das · John Todd",
+          "note": "First names sufficient. Seven possible answers."
         },
         {
-          "q": "Name a bodyguard employed by Vern Blackwood.",
-          "a": "Esteban · Lee · Korbin",
-          "note": "Accept Korben, an alternate spelling in online summaries."
+          "q": "Name someone whose death forms part of the central criminal investigation.",
+          "a": "Esteban · Korbin (Korben) · Tommy Griffin · Mark Drury · Vern Blackwood · Connor Brooks",
+          "note": "Accept other victims only if supported by the novel."
         },
         {
-          "q": "Name a European city outside the UK visited by the investigators in the novel.",
-          "a": "Barcelona · Málaga",
-          "note": "Accept other locations if someone can establish an actual visit by the investigators, not merely an airport photograph."
+          "q": "Name one city either visited during the investigation or appearing in the airport surveillance photographs.",
+          "a": "Barcelona · Málaga · Palm Springs · Helsinki · Minsk · Bratislava",
+          "note": "Accept other evidenced cities. A place name alone is sufficient."
         },
         {
-          "q": "Name a person in Steve Wheeler's family (other than Steve).",
-          "a": "Amy · Adam · Debbie",
-          "note": "Accept a different family member if supported by the book."
+          "q": "Name a woman who appears as a character in the novel, excluding Amy and Rosie.",
+          "a": "Georgie Glazier · Felicity Woollaston · Jyoti Das · Maria · Dorothy Gunn · Elspeth · Sara Lindstradt · Clara",
+          "note": "Accept other clearly identified characters, including Debbie if the group agrees her appearances in Steve's conversations count."
         },
         {
-          "q": "Name a novel in Richard Osman's Thursday Murder Club series published before 2026.",
-          "a": "The Thursday Murder Club · The Man Who Died Twice · The Bullet That Missed · The Last Devil to Die · The Impossible Fortune",
-          "note": "Title must be recognisable; no exact punctuation needed."
+          "q": "Name a character who is involved in the deception surrounding the identity of Jakob Eriksson.",
+          "a": "Vern Blackwood · Eric Jacobs · Georgie Glazier · Ernesto · Korbin (Korben) · Mark Drury",
+          "note": "Accept a defensible answer backed up by a specific event. Drury operates under instructions attributed to the invented rival; Korbin knows the secret."
         }
       ]
     },
@@ -139,6 +145,11 @@
           "q": "Does Steve's ongoing bond with Debbie help him move forward, or keep him in the past?",
           "a": "Discussion, not a scored question.",
           "note": "Can moving on coexist with maintaining a connection to someone who has died?"
+        },
+        {
+          "q": "Why do you think Steve and Tony talk about traffic and journey times instead of their feelings?",
+          "a": "Discussion, not a scored question.",
+          "note": "Male friendship, emotional vulnerability and affection expressed through everyday conversation."
         },
         {
           "q": "What did the revelation about Jakob Eriksson do to your understanding of the earlier clues?",
@@ -165,68 +176,127 @@
     {
       "name": "Answer Smash",
       "kind": "smash",
-      "rules": "Combine the two answers using their shared letters or sounds. Buzz in with the entire smashed answer. Correct: +2. Incorrect: −1. Double points is our book-club twist.",
+      "rules": "Two photo categories, three questions each. Identify the picture and answer the book clue. Smash the answers together using their shared letters or sounds. Correct: +2. Incorrect: −1.",
       "example": {
-        "q": "Name the fruit in the picture.",
-        "q2": "A baked dessert made with apples and pastry.",
+        "theme": "PRACTICE",
+        "q": "A baked dessert made with apples and pastry (picture answer first).",
+        "q2": "Identify the photograph.",
         "a": "Pineapple pie",
         "parts": [
           "Pineapple",
           "Apple pie"
         ],
-        "visual": "pineapple",
-        "note": "Pineapple + Apple pie = Pineapple pie. The shared word APPLE is used once."
+        "overlap": 5,
+        "visual": "photo",
+        "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Pineapple.jpg?width=800",
+        "source": "https://commons.wikimedia.org/wiki/File:Pineapple.jpg",
+        "credit": "Renee Comet / National Cancer Institute",
+        "license": "Public domain",
+        "note": "Picture first: Pineapple + Apple pie.",
+        "pictureFirst": true
       },
       "questions": [
         {
-          "q": "The wealthy supplement businessman who hires the agency",
-          "q2": "A bird that taps its beak against tree trunks",
-          "a": "Vern Blackwoodpecker",
+          "theme": "ANIMALS",
+          "q": "Who solves the murder?",
+          "q2": "Identify the photograph.",
+          "a": "Troubleopard",
           "parts": [
-            "Vern Blackwood",
+            "Trouble",
+            "Leopard"
+          ],
+          "overlap": 2,
+          "visual": "photo",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Leopard_(Panthera_pardus).jpg?width=800",
+          "source": "https://commons.wikimedia.org/wiki/File:Leopard_(Panthera_pardus).jpg",
+          "credit": "Haplochromis",
+          "license": "See source licence",
+          "note": "The joke is that Trouble helps Steve spot the discrepancy in the photographs."
+        },
+        {
+          "theme": "ANIMALS",
+          "q": "What is the surname of the man who invented a rival so he could control both sides of the counterfeit business?",
+          "q2": "Identify the photograph.",
+          "a": "Blackwoodpecker",
+          "parts": [
+            "Blackwood",
             "Woodpecker"
           ],
-          "visual": "woodpecker"
+          "overlap": 4,
+          "visual": "photo",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Great_Spotted_Woodpecker.jpg?width=800",
+          "source": "https://commons.wikimedia.org/wiki/File:Great_Spotted_Woodpecker.jpg",
+          "credit": "Andy Morffew",
+          "license": "CC BY-SA 4.0",
+          "note": "Accept Vern Blackwoodpecker too."
         },
         {
-          "q": "The author of We Chase Shadows",
-          "q2": "English city with football clubs called United and City",
-          "a": "Richard OsManchester",
+          "theme": "ANIMALS",
+          "q": "Which flower is dying in Steve's garden because of his cat? (singular)",
+          "q2": "Identify the photograph.",
+          "a": "Marigoldfish",
           "parts": [
-            "Richard Osman",
-            "Manchester"
+            "Marigold",
+            "Goldfish"
           ],
-          "visual": "football"
+          "overlap": 4,
+          "visual": "photo",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Goldfishorange.jpg?width=800",
+          "source": "https://commons.wikimedia.org/wiki/File:Goldfishorange.jpg",
+          "credit": "Souravgg8",
+          "license": "CC BY-SA 4.0",
+          "note": ""
         },
         {
-          "q": "The Californian city where Tommy Griffin lives",
-          "q2": "The surname of the singer nicknamed The Boss",
-          "a": "Palm Springsteen",
+          "theme": "OBJECTS & TRANSPORT",
+          "q": "Which Slovakian city appears in the airport surveillance evidence?",
+          "q2": "Identify the photograph.",
+          "a": "Bratislava lamp",
           "parts": [
-            "Palm Springs",
-            "Springsteen"
+            "Bratislava",
+            "Lava lamp"
           ],
-          "visual": "guitar"
+          "overlap": 4,
+          "visual": "photo",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Lava_lamp01.jpg?width=800",
+          "source": "https://commons.wikimedia.org/wiki/File:Lava_lamp01.jpg",
+          "credit": "Caleb Marcus",
+          "license": "Public domain",
+          "note": ""
         },
         {
-          "q": "The crime novelist in the detective agency (full name)",
-          "q2": "Spanish actor who voices Puss in Boots (full name)",
-          "a": "Rosie D’Antonio Banderas",
+          "theme": "OBJECTS & TRANSPORT",
+          "q": "Where does Vern initially store Esteban's body?",
+          "q2": "Identify the photograph.",
+          "a": "Freezeraser",
           "parts": [
-            "Rosie D’Antonio",
-            "Antonio Banderas"
+            "Freezer",
+            "Eraser"
           ],
-          "visual": "boots"
+          "overlap": 2,
+          "visual": "photo",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/White_eraser.jpg?width=800",
+          "source": "https://commons.wikimedia.org/wiki/File:White_eraser.jpg",
+          "credit": "Zunter",
+          "license": "See source licence",
+          "note": ""
         },
         {
-          "q": "The English criminal from the 2001 cold case (full name)",
-          "q2": "American clothing brand whose second word is Brothers",
-          "a": "Connor Brooks Brothers",
+          "theme": "OBJECTS & TRANSPORT",
+          "q": "Which pub regular claims that an engine casing caused his injuries? (surname)",
+          "q2": "Identify the photograph.",
+          "a": "Taylorry",
           "parts": [
-            "Connor Brooks",
-            "Brooks Brothers"
+            "Taylor",
+            "Lorry"
           ],
-          "visual": "suit"
+          "overlap": 3,
+          "visual": "photo",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Lorry_from_Holland.JPG?width=800",
+          "source": "https://commons.wikimedia.org/wiki/File:Lorry_from_Holland.JPG",
+          "credit": "HandigeHarry",
+          "license": "Public domain",
+          "note": "Accept Tony Taylorry too."
         }
       ]
     }
