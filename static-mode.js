@@ -7,25 +7,25 @@
   return;
  }
  const host=params.get('mode')==='host', KEY='hob-v2-session', PUB='hob-v2-public';
- const fresh=()=>({stage:'welcome',r:0,q:0,reveal:false,low:false,players:[],history:[],version:0});
+ const fresh=()=>({stage:'welcome',r:0,q:0,reveal:false,low:false,players:[{"name":"TETIANA","score":0},{"name":"ANJALI","score":0},{"name":"FATINAZ","score":0},{"name":"VICTORIA","score":0},{"name":"CONSTANCE","score":0},{"name":"LOLA","score":0}],history:[],version:0});
  let S=fresh(), PACK, publicState, pc, dc, status='Not paired', channel;
  const clone=v=>JSON.parse(JSON.stringify(v));
  const store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
  const get=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}};
- if(host) S=get(KEY)||fresh();
+ if(host) {S=get(KEY)||fresh();if(S.stage==='welcome'&&!S.players.length)S=fresh();}
  publicState=get(PUB)||{...fresh(),title:'We Chase Shadows',roundName:'Highbrow Lowbrow',roundCount:5,questionCount:5,kind:'highlow'};
  const ready=host?fetch('game.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Question pack unavailable');return r.json()}).then(p=>{PACK=p;if(!PACK.rounds[S.r]||!PACK.rounds[S.r].questions[S.q])S=fresh();publish()}):Promise.resolve();
  function current(){const r=PACK.rounds[S.r];return [r,S.stage==='example'?r.example:S.stage==='question'?r.questions[S.q]:null]}
- function snapshot(privateView){const [r,q]=current(), {history,...rest}=S;const data={...clone(rest),title:PACK.title,roundName:r.name,kind:r.kind,rules:r.rules,roundCount:PACK.rounds.length,questionCount:r.questions.length,roundNames:PACK.rounds.map(x=>x.name),canUndo:!!history.length};if(q){const {a,parts,note,low,...safe}=q;data.item={...safe};if(privateView||S.low)data.item.low=low||'';if(privateView||S.reveal)Object.assign(data.item,{a,parts:parts||[]});if(privateView)data.item.note=note||''}return data}
+ function snapshot(privateView){const [r,q]=current(), {history,...rest}=S;const data={...clone(rest),title:PACK.title,roundName:r.name,kind:r.kind,rules:r.rules,roundCount:PACK.rounds.length,questionCount:r.questions.length,roundNames:PACK.rounds.map(x=>x.name),canUndo:!!history.length};data.players=data.players.map((p,i)=>({...p,roundPoints:PACK.rounds.map((_,j)=>history.reduce((sum,h)=>sum+(h[0]===i&&h[2]===j?h[1]:0),0))}));if(q){const {a,parts,note,low,...safe}=q;data.item={...safe};if(privateView||S.low)data.item.low=low||'';if(privateView||S.reveal)Object.assign(data.item,{a,parts:parts||[]});if(privateView)data.item.note=note||''}return data}
  function publish(){if(!PACK)return;store(KEY,S);publicState=snapshot(false);store(PUB,publicState);channel?.postMessage(publicState);if(dc?.readyState==='open')dc.send(JSON.stringify(publicState));}
  try{channel=new BroadcastChannel('hob-v2');channel.onmessage=ev=>{if(!host)publicState=ev.data}}catch{}
  window.addEventListener('storage',ev=>{if(!host&&ev.key===PUB)publicState=get(PUB)||publicState});
  async function act(d){await ready;if(!host)throw Error('Host only');const [r,q]=current(),a=d.action,stage=S.stage,change=st=>Object.assign(S,{stage:st,reveal:false,low:false});
-  if(a==='setup'){const names=d.names.map(n=>String(n).trim().slice(0,40)).filter(Boolean);if(names.length<1||names.length>16)throw Error('Enter 1–16 player names.');S=fresh();S.players=names.map(name=>({name,score:0}));}
+  if(a==='setup'){const names=d.names.map(n=>String(n).trim().toUpperCase().slice(0,40)).filter(Boolean);if(names.length<1||names.length>16)throw Error('Enter 1–16 player names.');S=fresh();S.players=names.map(name=>({name,score:0}));}
   else if(a==='next'){if(stage==='welcome'){if(!S.players.length)throw Error('Set up players first');change('intro')}else if(stage==='intro')change('example');else if(stage==='example'){S.q=0;change('question')}else if(stage==='question'){if(S.q+1<r.questions.length){S.q++;change('question')}else change('leaderboard')}else if(stage==='leaderboard'){if(S.r+1<PACK.rounds.length){S.r++;S.q=0;change('intro')}else change('final')}}
   else if(a==='reveal'&&q)S.reveal=!S.reveal;
   else if(a==='low'&&q&&r.kind==='highlow')S.low=true;
-  else if(a==='score'){if(stage==='example'||stage==='welcome'||stage==='intro'||(stage==='question'&&r.kind==='discussion'))throw Error('This screen is unscored');if(!S.players[d.i]||![-2,-1,1,2].includes(d.delta))throw Error('Invalid score');S.players[d.i].score+=d.delta;S.history.push([d.i,d.delta]);}
+  else if(a==='score'){if(stage==='example'||stage==='welcome'||stage==='intro'||(stage==='question'&&r.kind==='discussion'))throw Error('This screen is unscored');if(!S.players[d.i]||![-2,-1,1,2].includes(d.delta))throw Error('Invalid score');S.players[d.i].score+=d.delta;S.history.push([d.i,d.delta,S.r]);}
   else if(a==='undo'){if(S.history.length){const [i,n]=S.history.pop();S.players[i].score-=n;}}
   else if(a==='jump'){if(!PACK.rounds[d.r]||!PACK.rounds[d.r].questions[d.q||0]||!['intro','example','question','leaderboard'].includes(d.stage))throw Error('Invalid jump');S.r=d.r;S.q=d.q||0;change(d.stage);}
   else if(a==='reset')S=fresh();else throw Error('Action not available');S.version++;publish();return snapshot(true);
