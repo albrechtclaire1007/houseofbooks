@@ -3,7 +3,7 @@ const staticMode=new URLSearchParams(location.search).has('mode'), host=staticMo
 const api=host?'/api/host':'/api/display';
 const e=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const emoji={pineapple:'🍍',woodpecker:'🐦',football:'⚽',guitar:'🎸',boots:'👢',suit:'👔'};
-const logo='<img class="brandicon" src="assets/host-logo.svg" alt="House of Books host logo">';
+const logo='<img class="brandicon" src="claire.png" alt="HOUSE OF BOOKS HOST">';
 let last='',state=null,busy=false,err='',connected=false, draft=null;
 const btn=(label,action,cls='',extra='')=>`<button class="${cls}" data-act="${action}" ${extra}>${label}</button>`;
 const CAST=["TETIANA","ANJALI","FATINAZ","VICTORIA","CONSTANCE","LOLA"];
