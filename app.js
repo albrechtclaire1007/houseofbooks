@@ -3,11 +3,42 @@ const staticMode=new URLSearchParams(location.search).has('mode'), host=staticMo
 const api=host?'/api/host':'/api/display';
 const e=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const emoji={pineapple:'🍍',woodpecker:'🐦',football:'⚽',guitar:'🎸',boots:'👢',suit:'👔'};
-const logo='<img class="brandicon" src="claire.png" alt="HOUSE OF BOOKS HOST">';
+const portraitCache=new Map();
+function cleanPortrait(img){
+ if(img.dataset.cleaned)return;
+ const key=img.getAttribute('src');img.dataset.cleaned='1';
+ try{
+  if(!portraitCache.has(key)){
+   const canvas=document.createElement('canvas');canvas.width=192;canvas.height=192;
+   const ctx=canvas.getContext('2d',{willReadFrequently:true});ctx.drawImage(img,0,0,192,192);
+   const frame=ctx.getImageData(0,0,192,192),p=frame.data;
+   for(let j=0;j<p.length;j+=4){
+    const r=p[j],g=p[j+1],b=p[j+2],hi=Math.max(r,g,b),lo=Math.min(r,g,b),d=hi-lo;
+    let h=0;if(d){h=hi===r?((g-b)/d+6)%6:hi===g?(b-r)/d+2:(r-g)/d+4;h*=60;}
+    if((((h<13||h>345)&&d>38&&d/Math.max(hi,1)>.65))||(h>150&&h<215&&d>35&&hi>100))p[j+3]=0;
+   }
+   // Strip isolated diagonal fragments of the old diamond, while retaining eyebrows and spectacles.
+   const seen=new Uint8Array(192*192),stack=[];
+   for(let n=0;n<seen.length;n++){
+    if(seen[n]||p[n*4+3]<20)continue;
+    const group=[];stack.push(n);seen[n]=1;let minX=192,maxX=0,minY=192,maxY=0;
+    while(stack.length){const a=stack.pop(),x=a%192,y=Math.floor(a/192);group.push(a);minX=Math.min(minX,x);maxX=Math.max(maxX,x);minY=Math.min(minY,y);maxY=Math.max(maxY,y);
+     for(const b of [x>0?a-1:-1,x<191?a+1:-1,y>0?a-192:-1,y<191?a+192:-1])if(b>=0&&!seen[b]&&p[b*4+3]>=20){seen[b]=1;stack.push(b);}
+    }
+    const w=maxX-minX+1,h=maxY-minY+1;
+    if(group.length<14||(group.length<160&&group.length/(w*h)<.12))for(const a of group)p[a*4+3]=0;
+   }
+   ctx.putImageData(frame,0,0);portraitCache.set(key,canvas.toDataURL('image/png'));
+  }
+  img.src=portraitCache.get(key);
+  img.classList.add('portrait-ready');img.previousElementSibling?.classList.add('portrait-initial-hidden');
+ }catch(err){img.classList.add('portrait-ready');img.previousElementSibling?.classList.add('portrait-initial-hidden');}
+}
+const logo='<img class="brandicon" src="claire.png" alt="HOUSE OF BOOKS HOST" onload="cleanPortrait(this)">';
 let last='',state=null,busy=false,err='',connected=false, draft=null;
 const btn=(label,action,cls='',extra='')=>`<button class="${cls}" data-act="${action}" ${extra}>${label}</button>`;
 const CAST=["TETIANA","ANJALI","FATINAZ","VICTORIA","CONSTANCE","LOLA"];
-function avatar(name){const n=String(name).toUpperCase(), initial=e(n.slice(0,1));return `<div class="lb-portrait"><div class="lb-portrait-inner"><span class="lb-initial">${initial}</span>${CAST.includes(n)?`<img src="${n.toLowerCase()}.png" alt="" onerror="this.remove()">`:''}</div></div>`;}
+function avatar(name){const n=String(name).toUpperCase(), initial=e(n.slice(0,1));return `<div class="lb-portrait"><div class="lb-portrait-inner"><span class="lb-initial">${initial}</span>${CAST.includes(n)?`<img src="${n.toLowerCase()}.png" alt="" onload="cleanPortrait(this)" onerror="this.remove()">`:''}</div></div>`;}
 function leaderboard(s){const max=Math.max(...s.players.map(p=>p.score));return `<div class="lb-cast" style="--lb-cols:${Math.max(1,Math.min(6,s.players.length))}" data-many="${s.players.length>6}">${s.players.map(p=>{const n=p.roundPoints?.[s.r]??0;return `<div class="lb-player ${s.stage==='final'&&p.score===max?'lb-winner':''}"><div class="lb-character">${avatar(p.name)}<div class="lb-name">${e(p.name)}</div></div><div class="lb-score"><span>${p.score}</span></div>${s.stage==='final'?'':`<div class="lb-round">${n>0?'+':''}${n} THIS ROUND</div>`}</div>`;}).join('')}</div>`;}
 
 function smashAnswer(item){const a=String(item.parts?.[0]||''),b=String(item.parts?.[1]||''),k=item.overlap||0;if(!k)return e(item.a);return e(a.slice(0,-k))+'<span class="overlap">'+e(a.slice(-k))+'</span>'+e(b.slice(k));}
@@ -17,7 +48,7 @@ function show(s){let item=s.item, content='', stage=s.stage;
  else if(stage==='leaderboard'||stage==='final'){const max=Math.max(...s.players.map(p=>p.score)),winners=s.players.filter(p=>p.score===max).map(p=>p.name);content=`<div class="lb-heading"><h1>${stage==='final'?'FINAL LEADERBOARD':'ROUND '+(s.r+1)+' LEADERBOARD'}</h1></div><div class="lb-subtitle">${stage==='final'?e(winners.join(' & '))+' · '+(winners.length>1?'WINNERS':'WINNER'):'CUMULATIVE SCORES'}</div>${leaderboard(s)}`;}
  else if(item){content=`<div class="eyebrow">${e(s.roundName)} · ${stage==='example'?'Practice example':`Question ${s.q+1} of ${s.questionCount}`}</div>`;
   if(s.kind==='rhyme')content+=`<div class="pair"><div class="questionframe">${e(item.q)}</div><div class="questionframe">${e(item.q2)}</div></div>`;
-  else if(s.kind==='smash'){content+=`<div class="smashcategory">${e(item.theme||'ANSWER SMASH')}${stage==='question'?' · '+((s.q%3)+1)+' OF 3':''}</div><div class="smashlayout"><div class="photoframe">${item.photo?`<img src="${e(item.photo)}" alt="PICTURE CLUE" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="photoerror" hidden>PHOTO UNAVAILABLE · ASK THE HOST</span>`:`<span>${emoji[item.visual]||'❔'}</span>`}</div><div class="questionframe smashclue">${e(item.q)}</div></div>`;}
+  else if(s.kind==='smash'){const photo=`<div class="photoframe">${item.photo?`<img src="${e(item.photo)}" alt="PICTURE CLUE" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="photoerror" hidden>PHOTO UNAVAILABLE · ASK THE HOST</span>`:`<span>${emoji[item.visual]||'❔'}</span>`}</div>`, clue=`<div class="questionframe smashclue">${e(item.q)}</div>`;content+=`<div class="smashcategory">${e(item.theme||'ANSWER SMASH')}${stage==='question'?' · '+((s.q%3)+1)+' OF 3':''}</div><div class="smashlayout ${item.pictureFirst?'picture-first':'clue-first'}">${item.pictureFirst?photo+clue:clue+photo}</div>`;}
   else if(s.kind==='highlow'){content+=`<div class="blank">Highbrow · 2 points</div><div class="questionframe ${s.low?'small':''}">${e(item.q)}</div>${s.low?`<div class="blank">Lowbrow · 1 point</div><div class="questionframe small">${e(item.low)}</div>`:''}`;}
   else content+=`<div class="questionframe ${s.kind==='discussion'?'small':''}">${e(item.q)}</div>${s.kind==='rich'?'<div class="blank">Write one answer · unique answers score</div>':s.kind==='discussion'?'<div class="blank">Tea break · no points</div>':''}`;
   if(s.reveal)content+=`<div class="answerframe ${s.kind==='rich'?'small':''}" ${s.kind==='rich'?'style="font-size:clamp(16px,2.1vw,38px)"':''}>${s.kind==='smash'?smashAnswer(item):e(item.a)}${item.parts?.length?`<span class="parts">${item.parts.map(e).join(' + ')}</span>`:''}</div>${s.kind==='smash'&&item.source?`<div class="photocredit"><a href="${e(item.source)}" target="_blank" rel="noopener">PHOTO: ${e(item.credit||'WIKIMEDIA COMMONS')} · ${e(item.license||'SOURCE LICENCE')}</a></div>`:''}`;
