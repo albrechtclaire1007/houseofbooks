@@ -26,3 +26,8 @@
 
 /* Approved host portrait, in the same style as the contestants. */
 .splash .diamond:has(.brandicon){position:relative;overflow:hidden;background:linear-gradient(145deg,#65f1ff,#10c4df 80%);border-color:#ffe27a}.splash .diamond .brandicon{width:141.42%;height:141.42%;max-width:none;max-height:none;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-45deg);object-fit:contain;display:block}
+
+/* Answer Smash: each clue appears in the order of its answer. */
+.smashlayout.clue-first{grid-template-columns:1.65fr 1fr}.smashlayout.picture-first{grid-template-columns:1fr 1.65fr}
+/* Full head silhouettes, with space around them inside the diamonds. */
+.lb-portrait-inner img{width:62%;height:62%;position:absolute;inset:auto;left:50%;top:46%;transform:translate(-50%,-50%);object-fit:contain;opacity:0}.lb-portrait-inner img.portrait-ready{opacity:1}.portrait-initial-hidden{visibility:hidden}.lb-name{bottom:.6vh}.splash .diamond .brandicon{width:82%;height:82%;left:50%;top:48%;opacity:0;transform:translate(-50%,-50%) rotate(-45deg)}.splash .diamond .brandicon.portrait-ready{opacity:1}
