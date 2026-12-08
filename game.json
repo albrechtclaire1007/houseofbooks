@@ -175,7 +175,7 @@
     {
       "name": "Answer Smash",
       "kind": "smash",
-      "rules": "Two photo categories, three questions each. Identify the picture and answer the book clue. Smash the answers together using their shared letters or sounds. Correct: +2. Incorrect: −1.",
+      "rules": "Two photo categories, three questions each. Read the clues from left to right. Smash the two answers together using their shared letters or sounds. Correct: +2. Incorrect: −1.",
       "example": {
         "theme": "PRACTICE",
         "q": "A baked dessert made with apples and pastry (picture answer first).",
@@ -291,9 +291,9 @@
           ],
           "overlap": 3,
           "visual": "photo",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Lorry_from_Holland.JPG?width=800",
-          "source": "https://commons.wikimedia.org/wiki/File:Lorry_from_Holland.JPG",
-          "credit": "HandigeHarry",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Artic.lorry.arp.750pix.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Artic.lorry.arp.750pix.jpg",
+          "credit": "Adrian Pingstone (Arpingstone)",
           "license": "Public domain",
           "note": "Accept Tony Taylorry too."
         }
